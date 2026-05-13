@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="dbup-postgresql" Version="7.0.1" />
+    <PackageReference Include="dbup-sqlite" Version="6.0.4" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.7" />
+    <PackageReference Include="Npgsql" Version="10.0.2" />
+     
+
+  </ItemGroup>
+
+  <Target Name="CleanMigrationsFolder" BeforeTargets="BeforeBuild">
+    <RemoveDir Directories="$(OutDir)\Migrations" />
+  </Target>
+  <Target Name="CleanFunctionsFolder" BeforeTargets="BeforeBuild">
+    <RemoveDir Directories="$(OutDir)\Functions" />
+  </Target>
+  <ItemGroup>
+    <None Update="Migrations\*.sql">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>   
+    <None Update="Functions\*.pgsql">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>   
+  </ItemGroup>
+
+
+  <ItemGroup>
+    <Folder Include="Functions\" />
+    <Folder Include="TempScr\" />
+  </ItemGroup>
+
+</Project>

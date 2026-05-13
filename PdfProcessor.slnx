@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/Элементы решения/">
+    <File Path="docker-compose.yml" />
+  </Folder>
+  <Project Path="Api/API.csproj" />
+  <Project Path="DbLib/DbLib.csproj" />
+  <Project Path="DbMigrator/DBMigrator.csproj" />
+  <Project Path="PdfProcessingWorker/PdfProcessingWorker.csproj" Id="5398affb-d487-4420-a170-e0d8220aaf87" />
+  <Project Path="SharedLib/SharedLib.csproj" Id="5ef78207-ecf5-4007-9a20-dcb49b6aa711" />
+</Solution>
